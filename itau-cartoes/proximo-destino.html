@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Itaú Cartões | Próximo Destino</title>
+<style>
+*{box-sizing:border-box} [hidden]{display:none!important}
+:root{font-family:Arial,Helvetica,sans-serif;color:#12344e;background:#08192a;font-synthesis:none}
+body{margin:0;min-height:100dvh;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 20%,#22435e,#0a1423 68%);overflow-x:hidden}
+main{width:min(100%,440px);min-height: min(740px,100dvh);background:#fff;display:flex;flex-direction:column;position:relative;overflow:hidden;border-radius:30px;box-shadow:0 22px 80px #0007}
+header{display:flex;align-items:center;justify-content:space-between;padding:18px 22px 12px;min-height:76px}
+.brand{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:700}.logo{display:grid;place-items:center;background:#ff6200;color:white;width:41px;height:41px;border-radius:10px;font-weight:900;font-size:19px;letter-spacing:-1.4px}.tag{font-size:12px;color:#526b7d;font-weight:700}
+.screen{flex:1;display:flex;flex-direction:column;padding:0 18px 20px}
+.hero{position:relative;overflow:hidden;border-radius:20px;background:linear-gradient(160deg,#073c80,#217eb1);height:clamp(325px,54dvh,420px);color:#fff;text-align:center;isolation:isolate;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:27px 12px 10px}
+.hero h1{font-size:clamp(43px,11vw,56px);line-height:.95;margin:14px 0 0;text-transform:uppercase;letter-spacing:-2.6px;z-index:1;font-weight:900}
+.hero small{font-size:12px;letter-spacing:1.8px;font-weight:700;z-index:1}
+#coverArt{width:100%;height:100%;position:absolute;inset:0;z-index:-1}
+h2{font-size:23px;line-height:1.15;margin:19px 0 7px;text-align:center;letter-spacing:-.6px}
+p{color:#536d80;line-height:1.4;text-align:center;margin:0 auto 18px;max-width:335px;font-size:16px}
+button,a.cta{border:0;border-radius:13px;background:#ff6500;color:white;font-weight:800;font-size:17px;min-height:55px;padding:15px 20px;text-align:center;text-decoration:none;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 4px 0 #d94e00;transition:transform .15s,background .15s}
+button:hover,a.cta:hover{background:#ec5600}button:active,a.cta:active{transform:translateY(3px);box-shadow:0 1px 0 #d94e00}button:focus-visible,a:focus-visible{outline:3px solid #ffad46;outline-offset:4px}
+.start-actions{margin-top:auto;padding-top:5px}.micro{font-size:13px;text-align:center;color:#758b98;margin-top:13px}
+.hud{display:flex;justify-content:space-between;align-items:center;gap:12px;color:white;position:absolute;z-index:2;top:16px;left:16px;right:16px;pointer-events:none}.score{font-size:25px;font-weight:900;letter-spacing:-1px}.score small{font-size:12px;display:block;text-transform:uppercase;letter-spacing:1px;margin-top:3px}.meter{display:flex;gap:6px}.meter i{width:17px;height:17px;border:2px solid #fff8;border-radius:50%;background:#fff2}.meter i.on{background:#ffd267;border-color:#fff0;box-shadow:0 0 12px #ffe58b88}
+.field{position:relative;overflow:hidden;border-radius:20px;height:clamp(360px,65dvh,515px);background:#2c7f9e;touch-action:none;outline:none}
+#gameCanvas{width:100%;height:100%;display:block;touch-action:none}
+.controls{display:flex;align-items:center;gap:10px;margin-top:12px}.controls button{font-size:25px;min-height:46px;min-width:64px;color:#154362;background:#e8f2f8;box-shadow:none;padding:6px 12px}.controls p{font-size:13px;margin:0;flex:1}
+#complete .celebration{background:#e7f5fd;border-radius:20px;padding:16px 18px 24px;position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;gap:9px}
+.completed{color:#16649a;font-weight:800;font-size:13px;letter-spacing:1px}.final-title{font-size:40px;letter-spacing:-1.8px;margin:8px 0 2px;color:#143851;text-align:center}
+.cardface{width:min(100%,315px);aspect-ratio:1.59;position:relative;border-radius:16px;color:white;background:linear-gradient(135deg,#276fa8,#123a77 80%);box-shadow:0 14px 24px #133c7950;overflow:hidden;padding:20px;display:flex;flex-direction:column;justify-content:space-between;text-align:left}
+.cardface:after{content:'';position:absolute;border:2px solid #ffffff16;border-radius:50%;width:300px;height:300px;right:-145px;top:-90px;box-shadow:0 0 0 23px #ffffff0e,0 0 0 48px #ffffff0c;pointer-events:none}.card-brand{display:flex;justify-content:space-between;align-items:center;font-weight:900;font-size:25px}.card-brand span:last-child{font-size:25px;letter-spacing:-1px}.chip{width:39px;height:29px;border-radius:6px;background:linear-gradient(135deg,#e8c77f,#bd9a51,#f7dda4);border:1px solid #ecd9a7}.card-bottom{display:flex;justify-content:space-between;align-items:end;font-weight:700}.card-bottom strong{font-size:22px}.visa{font-size:21px;font-style:italic}
+#complete h2{margin-top:23px;font-size:24px}#complete p{margin:8px auto 18px}.secondary{min-height:42px;color:#1b5f97;background:transparent!important;box-shadow:none;font-size:14px;margin-top:8px}.final-actions{margin-top:auto}.note{font-size:11px;color:#758b98;text-align:center;margin-top:6px}
+@media(max-width:480px){body{background:white;display:block}main{border-radius:0;min-height:100dvh;box-shadow:none;max-width:none;width:100%}header{padding-top:max(13px,env(safe-area-inset-top));min-height:66px}.screen{padding-bottom:max(20px,env(safe-area-inset-bottom))}}
+@media(max-height:670px){.hero{height:310px}.field{height:350px}main{min-height:100dvh}header{min-height:60px;padding-top:10px;padding-bottom:9px}.logo{width:36px;height:36px}.hero h1{font-size:45px}h2{margin-top:14px}}
+</style>
+</head>
+<body>
+<main>
+<header><div class="brand"><div class="logo">itaú</div><span>Cartões</span></div><span class="tag">Azul Platinum</span></header>
+<section id="intro" class="screen">
+<div class="hero"><small>O DESAFIO DA SUA VIAGEM</small><h1>Próximo<br>destino</h1><canvas id="coverArt" aria-hidden="true"></canvas></div>
+<h2>Decole para sua próxima viagem!</h2><p>Pilote o avião e colete 5 ícones de viagem.</p>
+<div class="start-actions"><button id="start" style="width:100%">Começar</button><div class="micro">Arraste o avião para jogar</div></div>
+</section>
+<section id="play" class="screen" hidden>
+<div class="field" id="field" tabindex="0" aria-label="Área do jogo. Arraste para mover o avião ou use as setas.">
+<div class="hud"><div class="score"><span id="score" aria-live="polite">0 / 5</span><small>Ícones coletados</small></div><div class="meter" id="meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div></div>
+<canvas id="gameCanvas" aria-hidden="true"></canvas></div>
+<div class="controls"><button id="left" aria-label="Mover para a esquerda">‹</button><p>Arraste o avião ou use as setas para coletar os ícones.</p><button id="right" aria-label="Mover para a direita">›</button></div>
+</section>
+<section id="complete" class="screen" hidden>
+<div class="celebration"><div class="completed">✓ 5/5 ÍCONES COLETADOS</div><h1 class="final-title">Boa viagem!</h1>
+<div class="cardface" role="img" aria-label="Representação ilustrativa do cartão Itaú Azul Platinum"><div class="card-brand"><span>itaú</span><span>Azul</span></div><div class="chip"></div><div class="card-bottom"><strong>Platinum</strong><span class="visa">VISA</span></div></div>
+<div class="note">Cartão ilustrativo</div></div>
+<h2>Seu próximo destino começa aqui.</h2><p>Conheça os benefícios do cartão Azul Platinum para sua próxima viagem.</p>
+<div class="final-actions"><a class="cta" href="https://www.itau.com.br/cartoes/escolha/g/azul-visa-platinum/" target="_blank" rel="noopener">Conhecer cartão</a><button class="secondary" id="replay" style="width:100%">Jogar novamente</button></div>
+</section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const c=$('gameCanvas'),ctx=c.getContext('2d'),cover=$('coverArt');
+let W=0,H=0,dpr=1,active=false,frame=0,last=0,time=0,score=0,x=0,target=0,tokens=[],sparks=[],next=0,seq=0,keys={},drag=false,finished=false;
+const kinds=['bag','pin','sun','ticket','star'], lanes=[.5,.22,.76,.36,.70,.18,.56,.82,.36];
+function setup(canvas){const r=canvas.getBoundingClientRect(),ratio=Math.min(devicePixelRatio||1,2);canvas.width=Math.round(r.width*ratio);canvas.height=Math.round(r.height*ratio);const g=canvas.getContext('2d');g.setTransform(ratio,0,0,ratio,0,0);return [r.width,r.height,g]}
+function plane(g,x,y,s,rotation=0){g.save();g.translate(x,y);g.scale(s,s);g.rotate(rotation);g.shadowColor='#07346066';g.shadowBlur=12;g.shadowOffsetY=6;g.fillStyle='#fff';g.beginPath();g.moveTo(0,-46);g.bezierCurveTo(6,-46,8,-36,8,-26);g.lineTo(8,-12);g.lineTo(36,6);g.lineTo(36,14);g.lineTo(8,5);g.lineTo(6,29);g.lineTo(17,38);g.lineTo(17,43);g.lineTo(0,37);g.lineTo(-17,43);g.lineTo(-17,38);g.lineTo(-6,29);g.lineTo(-8,5);g.lineTo(-36,14);g.lineTo(-36,6);g.lineTo(-8,-12);g.lineTo(-8,-26);g.bezierCurveTo(-8,-36,-6,-46,0,-46);g.fill();g.shadowBlur=0;g.shadowOffsetY=0;g.fillStyle='#8fcae7';g.beginPath();g.ellipse(0,-31,4,7,0,0,Math.PI*2);g.fill();g.fillStyle='#ff7500';g.fillRect(-3,22,6,13);g.restore()}
+function cloud(g,x,y,s,alpha=.35){g.save();g.translate(x,y);g.scale(s,s);g.fillStyle='rgba(232,250,255,'+alpha+')';g.beginPath();g.ellipse(0,0,32,16,0,0,7);g.ellipse(-26,5,24,12,0,0,7);g.ellipse(17,-7,22,19,0,0,7);g.ellipse(42,5,26,12,0,0,7);g.fill();g.restore()}
+function token(g,x,y,r,k){g.save();g.translate(x,y);g.shadowBlur=13;g.shadowColor='#ffe08188';g.fillStyle='#ffd36b';g.beginPath();g.arc(0,0,r,0,7);g.fill();g.shadowBlur=0;g.strokeStyle='#fff1bc';g.lineWidth=1.5;g.beginPath();g.arc(0,0,r-3,0,7);g.stroke();g.strokeStyle='#9a5711';g.fillStyle='#9a5711';g.lineWidth=2.1;g.lineJoin='round';g.lineCap='round';if(k==='bag'){g.strokeRect(-9,-6,18,14);g.strokeRect(-4,-11,8,5);g.beginPath();g.moveTo(-5,-6);g.lineTo(-5,8);g.moveTo(5,-6);g.lineTo(5,8);g.stroke()}else if(k==='pin'){g.beginPath();g.arc(0,-3,7,Math.PI*.8,Math.PI*.2,true);g.lineTo(0,12);g.closePath();g.stroke();g.beginPath();g.arc(0,-3,2,0,7);g.fill()}else if(k==='sun'){g.beginPath();g.arc(0,0,5,0,7);g.stroke();for(let i=0;i<8;i++){let a=i*Math.PI/4;g.beginPath();g.moveTo(Math.cos(a)*8,Math.sin(a)*8);g.lineTo(Math.cos(a)*12,Math.sin(a)*12);g.stroke()}}else if(k==='ticket'){g.strokeRect(-11,-6,22,12);g.setLineDash([2,2]);g.beginPath();g.moveTo(4,-6);g.lineTo(4,6);g.stroke()}else{g.beginPath();for(let i=0;i<10;i++){let a=-Math.PI/2+i*Math.PI/5,r2=i%2?5:12;g.lineTo(Math.cos(a)*r2,Math.sin(a)*r2)}g.closePath();g.fill()}g.restore()}
+function coverDraw(){if($('intro').hidden)return;const [w,h,g]=setup(cover);g.clearRect(0,0,w,h);cloud(g,w*.08,h*.53,1.5,.18);cloud(g,w*.86,h*.77,1.6,.25);cloud(g,w*.83,h*.45,.7,.18);g.save();g.strokeStyle='#ffffff99';g.lineWidth=2;g.setLineDash([5,9]);g.beginPath();g.moveTo(w*.05,h*.88);g.bezierCurveTo(w*.3,h*.98,w*.3,h*.67,w*.66,h*.67);g.stroke();g.restore();token(g,w*.21,h*.65,21,'bag');token(g,w*.82,h*.59,19,'pin');plane(g,w*.53,h*.67,1.55,Math.PI/3.5)}
+function screen(id){for(const s of ['intro','play','complete'])$(s).hidden=s!==id}
+function resize(){if(!active)return;const old=W;[W,H]=setup(c);x=old?x/old*W:W/2;target=x;for(const t of tokens)t.x=t.lane*W}
+function start(){cancelAnimationFrame(frame);screen('play');active=true;finished=false;score=0;tokens=[];sparks=[];seq=0;time=0;last=0;next=.15;keys={};drag=false;W=0;resize();x=target=W/2;updateScore();$('field').focus({preventScroll:true});frame=requestAnimationFrame(loop)}
+function updateScore(){$('score').textContent=score+' / 5';[...$('meter').children].forEach((el,i)=>el.classList.toggle('on',i<score))}
+function loop(now){if(!active)return;let dt=last?Math.min((now-last)/1000,.05):0;last=now;time+=dt;let py=H-67;if(keys.ArrowLeft)target-=dt*330;if(keys.ArrowRight)target+=dt*330;target=Math.max(35,Math.min(W-35,target));x+=(target-x)*Math.min(1,dt*15);if(time>=next&&!finished){let lane=lanes[seq%lanes.length];tokens.push({x:lane*W,lane,y:-27,k:kinds[seq%5]});seq++;next=time+1.03}
+const grad=ctx.createLinearGradient(0,0,0,H);grad.addColorStop(0,'#15578b');grad.addColorStop(1,'#398ead');ctx.fillStyle=grad;ctx.fillRect(0,0,W,H);
+for(let i=0;i<7;i++){const yy=((time*27+i*107)%(H+100))-50;cloud(ctx,i%2?W*.91:W*.05,yy,0.75+(i%3)*.3,.17)}
+ctx.save();ctx.setLineDash([4,12]);ctx.strokeStyle='#ffffff35';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(W/2,0);ctx.lineTo(W/2,H);ctx.stroke();ctx.restore();
+for(const t of tokens){t.y+=dt*(130+score*8);if(!t.hit&&!finished&&Math.abs(t.y-py)<33&&Math.abs(t.x-x)<42){t.hit=true;score++;updateScore();for(let i=0;i<12;i++){let a=Math.random()*7;let speed=45+Math.random()*120;sparks.push({x:t.x,y:t.y,vx:Math.cos(a)*speed,vy:Math.sin(a)*speed,life:.6})}if(score>=5){finished=true;setTimeout(()=>{if(!finished||!active)return;active=false;screen('complete');$('replay').focus({preventScroll:true})},650)}}if(!t.hit)token(ctx,t.x,t.y,22,t.k)}
+tokens=tokens.filter(t=>!t.hit&&t.y<H+35);ctx.save();for(const s of sparks){s.life-=dt;s.x+=s.vx*dt;s.y+=s.vy*dt;ctx.globalAlpha=Math.max(0,s.life/.6);ctx.fillStyle='#ffe18c';ctx.fillRect(s.x,s.y,5,5)}ctx.restore();sparks=sparks.filter(s=>s.life>0);
+ctx.save();ctx.strokeStyle='#fff6';ctx.lineWidth=3;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(x-6,py+33);ctx.lineTo(x-6,py+55);ctx.moveTo(x+6,py+33);ctx.lineTo(x+6,py+55);ctx.stroke();ctx.restore();plane(ctx,x,py,.84,(target-x)*.003);frame=requestAnimationFrame(loop)}
+function move(e){let r=c.getBoundingClientRect();target=e.clientX-r.left}
+c.addEventListener('pointerdown',e=>{drag=true;c.setPointerCapture(e.pointerId);move(e)});c.addEventListener('pointermove',e=>{if(drag||e.pointerType==='mouse')move(e)});for(const evt of ['pointerup','pointercancel','lostpointercapture'])c.addEventListener(evt,()=>drag=false);
+window.addEventListener('keydown',e=>{if(active&&['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();keys[e.key]=true}});window.addEventListener('keyup',e=>keys[e.key]=false);window.addEventListener('blur',()=>keys={});
+for(const [id,direction] of [['left',-1],['right',1]]){$(id).addEventListener('click',()=>target+=direction*78);$(id).addEventListener('pointerdown',e=>{keys[direction<0?'ArrowLeft':'ArrowRight']=true;$(id).setPointerCapture(e.pointerId)});for(const e of ['pointerup','pointercancel','lostpointercapture'])$(id).addEventListener(e,()=>keys[direction<0?'ArrowLeft':'ArrowRight']=false)}
+$('start').onclick=start;$('replay').onclick=start;window.addEventListener('resize',()=>{coverDraw();resize()});coverDraw();
+</script>
+</body>
+</html>
